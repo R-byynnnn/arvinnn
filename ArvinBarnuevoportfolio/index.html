@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arvin Barnuevo - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+            background: #34495e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #bdc3c7;
+            margin: 0 auto 20px;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 14px;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .about-section h3,
+        .contact-section h3,
+        .skills-section h3 {
+            color: #3498db;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .about-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ecf0f1;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            background: #3498db;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #ecf0f1;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .skills-list li:before {
+            content: "•";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .main-name {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .main-title {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            border-radius: 2px;
+        }
+
+        .education-item,
+        .experience-item,
+        .project-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.2s ease;
+        }
+
+        .education-item:hover,
+        .experience-item:hover,
+        .project-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item-period {
+            color: #3498db;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .item-description li {
+            margin-bottom: 8px;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+            line-height: 1.5;
+        }
+
+        .item-description li:before {
+            content: "▸";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+            
+            .sidebar {
+                padding: 30px 20px;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .main-name {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="sidebar">
+           <div class="profile-section">
+    <img src="net2.jpg" alt="Profile Picture" class="profile-img">
+    <div class="name">ARVIN BARNUEVO</div>
+    <div class="title">IT Specialist</div>
+</div>
+
+            <div class="about-section">
+                <h3>About Me</h3>
+                <p class="about-text">
+                    IT Specialist with a passion for solving technical challenges and optimizing systems. A short athlete in big discipline, focused, and driven at every task taken. Driven, adaptable, and always ready to tackle problems head-on—whether in the server room or on the field.
+                </p>
+            </div>
+
+            <div class="contact-section">
+                <h3>Contact</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <span>+63 963 166 0738</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉</div>
+                    <span>Arvin.Barnuevo77@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <span>Menlo Phase 3, Talisay City</span>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>Skills</h3>
+                <ul class="skills-list">
+                    <li>Hardware: PC assembly & maintenance, printers, routers, scanners</li>
+                    <li>Operating Systems: Windows, macOS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1 class="main-name">ARVIN BARNUEVO</h1>
+                <p class="main-title">Bachelor of Science in Information Technology</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-item">
+                    <div class="item-period">2022–2026</div>
+                    <div class="item-title">STI WEST NEGROS UNIVERSITY</div>
+                    <div class="item-subtitle">Bachelor of Science in Information Technology</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Experience</h2>
+                <div class="experience-item">
+                    <div class="item-period">July–August 2025</div>
+                    <div class="item-title">IT Support (OJT) – STI West Negros University</div>
+                    <ul class="item-description">
+                        <li>Installed and configured operating systems and software for new employee workstations (basic)</li>
+                        <li>Provided technical support for hardware, software, and network issues for over 100 users</li>
+                        <li>Performed routine maintenance and system updates on Windows-based machines</li>
+                        <li>Used remote desktop tools to resolve offsite user issues efficiently</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="item-title">ID Pictorial Assistance (ITSS)</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Projects</h2>
+                <div class="project-item">
+                    <div class="item-period">2022–2025</div>
+                    <div class="item-subtitle">(Student) STI West Negros University</div>
+                    <ul class="item-description">
+                        <li>Nyork (Robotics)</li>
+                        <li>Techmate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
